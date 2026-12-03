@@ -1,8 +1,28 @@
 # MustHowTo
 
-This is a repository for getting started with deploying applications to the Must datacentre.
+This is a repository for getting started with deploying applications to the Must data center.
 My examples focus on my use case, AI training.
 You can take a look at the `examples` folder for a quick start.
+
+## Registration
+
+To register to must, you should go [there](https://app.must-datacentre.fr/account/register/) and then fill the form.
+You can then follow the instructions written at the bottom of the page.
+
+## Getting to the server
+
+Once you have registered, you should have a username, along with a password given to you by the support.
+You can then connect to must simply by using `ssh <login>@<server>.in2p3.fr` and then input your password.
+You can also create an ssh key, then fill in the config at `~/.ssh/config` to register the connection like so.
+
+```
+Host must9
+  HostName <server>.in2p3.fr
+  User <login>
+  IdentityFile ~/.ssh/id_rsa
+```
+
+You will then be able to connect directly using `ssh must9`.
 
 ## The Tech Stack
 
@@ -31,7 +51,7 @@ After defining your .def file, you can build your image using this command: <br>
 `apptainer build <image_name>.sif <def_filename>.def`
 
 After doing this, you can transfer your image by using scp like so: <br>
-`scp <abs_path_of_file_to_transfer> <your-username>@<your_server>.in2p3.fr:/<path>/<filename>` 
+`scp <abs_path_of_file_to_transfer> <login>@<server>.in2p3.fr:/<path>/<filename>` 
 
 ### HTCondor
 Must uses HTCondor, to generate jobs. It is already present on the remote server, but for testing purposes you can install it.
