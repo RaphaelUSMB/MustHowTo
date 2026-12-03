@@ -1,6 +1,6 @@
 # MustHowTo
 
-This is a repository for getting started with deploying applications to the Must data center.
+This is a repository for getting started with deploying jobs to the Must data center.
 My examples focus on my use case, AI training.
 You can take a look at the `examples` folder for a quick start.
 
@@ -13,7 +13,11 @@ You can then follow the instructions written at the bottom of the page.
 
 Once you have registered, you should have a username, along with a password given to you by the support.
 You can then connect to must simply by using `ssh <login>@<server>.in2p3.fr` and then input your password.
-You can also create an ssh key, then fill in the config at `~/.ssh/config` to register the connection like so.
+You can also create an ssh key using `ssh-keygen -t rsa  -b 4096 -C <my_mail>@<domain>.fr` and then check if the key exists at `~/.ssh/`.
+If it does, you can do `ssh-add`.
+Copy the key to the server: `ssh-copy-id -i ~/.ssh/id_rsa.pub <login>@<server>.in2p3.fr`.
+
+Fill in the config at `~/.ssh/config` to register the connection like so.
 
 ```
 Host must9
@@ -22,7 +26,7 @@ Host must9
   IdentityFile ~/.ssh/id_rsa
 ```
 
-You will then be able to connect directly using `ssh must9`.
+You will then be able to connect directly using `ssh must9` (and the passphrase of your ssh key if you added one).
 
 ## The Tech Stack
 
