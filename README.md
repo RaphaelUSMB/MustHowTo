@@ -12,9 +12,13 @@ You can then follow the instructions written at the bottom of the page.
 ## Getting to the server
 
 Once you have registered, you should have a username, along with a password given to you by the support.
+
 You can then connect to must simply by using `ssh <login>@<server>.in2p3.fr` and then input your password.
+
 You can also create an ssh key using `ssh-keygen -t rsa  -b 4096 -C <my_mail>@<domain>.fr` and then check if the key exists at `~/.ssh/`.
+
 If it does, you can do `ssh-add`.
+
 Copy the key to the server: `ssh-copy-id -i ~/.ssh/id_rsa.pub <login>@<server>.in2p3.fr`.
 
 Fill in the config at `~/.ssh/config` to register the connection like so.
@@ -39,6 +43,7 @@ Apptainer is a container platform designed for HPC environments.
 It can bootstrap from Docker images and uses a Linux distribution as a base, allowing you to use apt commands if needed.
 You should always build your images on your machine (and test them), then transfer them to the remote server.
 An example file looks like this:
+
 ```
 Bootstrap: docker
 From: <your_docker_image>
@@ -51,10 +56,11 @@ From: <your_docker_image>
 
 # Your environment variables
 ```
-After defining your .def file, you can build your image using this command: <br>
+
+After defining your .def file, you can build your image using this command:<br>
 `apptainer build <image_name>.sif <def_filename>.def`
 
-After doing this, you can transfer your image by using scp like so: <br>
+After doing this, you can transfer your image by using scp like so:<br>
 `scp <abs_path_of_file_to_transfer> <login>@<server>.in2p3.fr:/<path>/<filename>` 
 
 ### HTCondor
